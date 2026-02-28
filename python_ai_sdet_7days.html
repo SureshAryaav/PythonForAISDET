@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python for AI SDET — 7-Day Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --code-bg: #0d1117;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 60px 40px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0,212,255,0.05) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), #a78bfa, var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 20px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Main layout */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
+
+  .day-section { display: none; }
+  .day-section.active { display: block; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .day-num {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .day-title { font-size: 1.8rem; font-weight: 700; }
+  .day-subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+  /* Topic cards */
+  .topics-grid {
+    display: grid;
+    gap: 24px;
+  }
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: var(--accent); }
+  .topic-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .topic-title { font-size: 1rem; font-weight: 700; flex: 1; }
+  .topic-tag {
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .chevron { color: var(--muted); transition: transform 0.3s; }
+  .topic-card.open .chevron { transform: rotate(180deg); }
+  .topic-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .topic-card.open .topic-body { display: block; }
+
+  .definition-box {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .definition-box .def-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .syntax-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .syntax-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .syntax-label { font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .copy-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px; border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: var(--surface2); color: var(--text); }
+  pre {
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    color: #cdd6f4;
+  }
+  .kw { color: #cba6f7; }
+  .fn { color: #89b4fa; }
+  .st { color: #a6e3a1; }
+  .cm { color: #6c7086; font-style: italic; }
+  .nm { color: #fab387; }
+  .op { color: #89dceb; }
+  .bo { color: #f38ba8; }
+  .cl { color: #f9e2af; }
+
+  .realtime-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(0,212,255,0.05));
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 0.88rem;
+  }
+  .realtime-box .rt-label {
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent3); font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .rt-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .example-note {
+    background: rgba(124,58,237,0.08);
+    border-left: 3px solid var(--accent2);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.88rem;
+    color: #c4b5fd;
+  }
+
+  .tip-box {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.85rem;
+    color: #fde68a;
+  }
+  .tip-box::before { content: '💡 '; }
+
+  h4 { color: var(--accent); margin: 18px 0 8px; font-size: 0.9rem; letter-spacing: 0.5px; }
+  p { color: #94a3b8; font-size: 0.9rem; line-height: 1.7; margin: 8px 0; }
+  ul, ol { color: #94a3b8; font-size: 0.9rem; padding-left: 20px; line-height: 1.8; }
+  li { margin: 4px 0; }
+  strong { color: var(--text); }
+
+  .output-block {
+    background: #0d0d0d;
+    border: 1px solid #1a1a2e;
+    border-radius: 0 0 8px 8px;
+    border-top: 2px dashed #1e2d45;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent3);
+  }
+  .output-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+
+  .ai-sdet-callout {
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(0,212,255,0.05));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .ai-sdet-callout .callout-title {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: #a78bfa; font-weight: 700; margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 6px 0 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+  th { background: var(--surface2); color: var(--accent); padding: 10px 14px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); }
+  td { padding: 9px 14px; border: 1px solid var(--border); color: #94a3b8; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">AI SDET Bootcamp</div>
+  <h1>Python in 7 Days</h1>
+  <p>Complete Python mastery for AI Software Development Engineers in Test — with syntax, definitions, real-time examples & AI testing patterns.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Topics</div></div>
+    <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Code Examples</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">AI SDET Focused</div></div>
+  </div>
+</header>
+
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="showDay(0,this)">Day 1: Foundations</button>
+  <button class="nav-btn" onclick="showDay(1,this)">Day 2: Data Structures</button>
+  <button class="nav-btn" onclick="showDay(2,this)">Day 3: Functions & OOP</button>
+  <button class="nav-btn" onclick="showDay(3,this)">Day 4: File I/O & Modules</button>
+  <button class="nav-btn" onclick="showDay(4,this)">Day 5: Testing Frameworks</button>
+  <button class="nav-btn" onclick="showDay(5,this)">Day 6: API Testing & AI Tools</button>
+  <button class="nav-btn" onclick="showDay(6,this)">Day 7: AI Test Automation</button>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════ DAY 1 ══════════════════════ -->
+<div class="day-section active" id="day-0">
+  <div class="day-header">
+    <div class="day-num">01</div>
+    <div>
+      <div class="day-title">Python Foundations</div>
+      <div class="day-subtitle">Variables · Data Types · Operators · Control Flow · Input/Output</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:14%"></div></div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+
+    <!-- Variables -->
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🧮</div>
+        <div class="topic-title">Variables & Data Types</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">Core</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A <strong>variable</strong> is a named container that stores a value in memory. Python is <strong>dynamically typed</strong> — you don't declare types; Python infers them at runtime.
+        </div>
+        <h4>Syntax</h4>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Variable assignment</span>
+<span class="nm">variable_name</span> <span class="op">=</span> value
+
+<span class="cm"># Basic data types</span>
+<span class="nm">name</span>       <span class="op">=</span> <span class="st">"Selenium"</span>       <span class="cm"># str  — text</span>
+<span class="nm">version</span>    <span class="op">=</span> <span class="nm">4</span>               <span class="cm"># int  — integer number</span>
+<span class="nm">score</span>      <span class="op">=</span> <span class="nm">98.6</span>            <span class="cm"># float — decimal number</span>
+<span class="nm">is_passed</span>  <span class="op">=</span> <span class="bo">True</span>            <span class="cm"># bool — True / False</span>
+<span class="nm">nothing</span>    <span class="op">=</span> <span class="bo">None</span>            <span class="cm"># NoneType — absence of value</span>
+
+<span class="cm"># Check type</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="nm">name</span>))           <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="nm">version</span>))        <span class="cm"># &lt;class 'int'&gt;</span>
+
+<span class="cm"># Multiple assignment</span>
+<span class="nm">a</span>, <span class="nm">b</span>, <span class="nm">c</span> <span class="op">=</span> <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>
+
+<span class="cm"># Type casting</span>
+<span class="nm">age_str</span> <span class="op">=</span> <span class="st">"25"</span>
+<span class="nm">age_int</span> <span class="op">=</span> <span class="fn">int</span>(<span class="nm">age_str</span>)       <span class="cm"># "25" → 25</span>
+<span class="nm">pi_str</span>  <span class="op">=</span> <span class="fn">str</span>(<span class="nm">3.14</span>)          <span class="cm"># 3.14 → "3.14"</span></pre>
+        </div>
+        <div class="realtime-box">
+          <div class="rt-label"><span class="rt-dot"></span>AI SDET Real-World Use</div>
+          In AI test automation, variables store <strong>test case IDs, expected values, model output scores, API endpoints</strong>, and test execution statuses dynamically loaded from config files.
+        </div>
+        <div class="ai-sdet-callout">
+          <div class="callout-title">🤖 AI Testing Example</div>
+          <pre style="background:none;padding:0;font-size:0.8rem;"><span class="nm">model_name</span>    <span class="op">=</span> <span class="st">"gpt-4o"</span>
+<span class="nm">confidence</span>    <span class="op">=</span> <span class="nm">0.97</span>
+<span class="nm">test_passed</span>   <span class="op">=</span> <span class="nm">confidence</span> <span class="op">&gt;=</span> <span class="nm">0.90</span>   <span class="cm"># True</span>
+<span class="nm">latency_ms</span>    <span class="op">=</span> <span class="nm">243</span>
+<span class="nm">tokens_used</span>   <span class="op">=</span> <span class="nm">1024</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strings -->
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(124,58,237,0.1)">📝</div>
+        <div class="topic-title">Strings & String Methods</div>
+        <div class="topic-tag" style="color:#a78bfa;border-color:#a78bfa">Essential</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A <strong>string</strong> is an immutable sequence of Unicode characters. In Python, strings support slicing, formatting, and rich built-in methods crucial for parsing API responses and AI outputs.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># String creation</span>
+<span class="nm">s1</span> <span class="op">=</span> <span class="st">'single quotes'</span>
+<span class="nm">s2</span> <span class="op">=</span> <span class="st">"double quotes"</span>
+<span class="nm">s3</span> <span class="op">=</span> <span class="st">"""multi
+line"""</span>
+
+<span class="cm"># f-string (modern formatting) ← use this always</span>
+<span class="nm">test_id</span> <span class="op">=</span> <span class="st">"TC_001"</span>
+<span class="nm">status</span>  <span class="op">=</span> <span class="st">"PASS"</span>
+<span class="fn">print</span>(<span class="st">f"Test <span class="op">{</span><span class="nm">test_id</span><span class="op">}</span> result: <span class="op">{</span><span class="nm">status</span><span class="op">}</span>"</span>)
+
+<span class="cm"># Key string methods</span>
+<span class="nm">text</span> <span class="op">=</span> <span class="st">"  Hello AI SDET World  "</span>
+<span class="nm">text</span>.<span class="fn">strip</span>()              <span class="cm"># remove whitespace</span>
+<span class="nm">text</span>.<span class="fn">lower</span>()              <span class="cm"># lowercase</span>
+<span class="nm">text</span>.<span class="fn">upper</span>()              <span class="cm"># uppercase</span>
+<span class="nm">text</span>.<span class="fn">replace</span>(<span class="st">"AI"</span>, <span class="st">"ML"</span>) <span class="cm"># substitute</span>
+<span class="nm">text</span>.<span class="fn">split</span>(<span class="st">" "</span>)           <span class="cm"># split into list</span>
+<span class="nm">text</span>.<span class="fn">startswith</span>(<span class="st">"Hello"</span>) <span class="cm"># True/False</span>
+<span class="nm">text</span>.<span class="fn">find</span>(<span class="st">"SDET"</span>)         <span class="cm"># index position</span>
+<span class="nm">text</span>.<span class="fn">count</span>(<span class="st">"l"</span>)           <span class="cm"># occurrences</span>
+
+<span class="cm"># Slicing  [start:stop:step]</span>
+<span class="nm">msg</span> <span class="op">=</span> <span class="st">"AUTOMATION"</span>
+<span class="fn">print</span>(<span class="nm">msg</span>[<span class="nm">0</span>:<span class="nm">4</span>])            <span class="cm"># AUTO</span>
+<span class="fn">print</span>(<span class="nm">msg</span>[<span class="op">::-</span><span class="nm">1</span>])           <span class="cm"># NOITAMOTUA</span></pre>
+        </div>
+        <div class="realtime-box">
+          <div class="rt-label"><span class="rt-dot"></span>Real-Time AI Testing Use</div>
+          Parse AI model responses: <code>response_text.strip().lower()</code> before asserting expected output. Use f-strings to build dynamic API request payloads.
+        </div>
+      </div>
+    </div>
+
+    <!-- Operators -->
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(16,185,129,0.1)">⚙️</div>
+        <div class="topic-title">Operators</div>
+        <div class="topic-tag" style="color:var(--accent3);border-color:var(--accent3)">Core</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="table-wrap">
+          <table>
+            <tr><th>Category</th><th>Operators</th><th>Example</th><th>Result</th></tr>
+            <tr><td>Arithmetic</td><td>+ - * / // % **</td><td>7 // 2</td><td>3</td></tr>
+            <tr><td>Comparison</td><td>== != > < >= <=</td><td>5 >= 5</td><td>True</td></tr>
+            <tr><td>Logical</td><td>and or not</td><td>True and False</td><td>False</td></tr>
+            <tr><td>Assignment</td><td>= += -= *= /=</td><td>x += 1</td><td>x = x+1</td></tr>
+            <tr><td>Identity</td><td>is  is not</td><td>x is None</td><td>True/False</td></tr>
+            <tr><td>Membership</td><td>in  not in</td><td>"a" in "cat"</td><td>True</td></tr>
+          </table>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">AI SDET Example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="nm">confidence_score</span> <span class="op">=</span> <span class="nm">0.93</span>
+<span class="nm">threshold</span>        <span class="op">=</span> <span class="nm">0.90</span>
+
+<span class="cm"># Is the AI model prediction reliable?</span>
+<span class="nm">is_reliable</span> <span class="op">=</span> <span class="nm">confidence_score</span> <span class="op">&gt;=</span> <span class="nm">threshold</span> <span class="kw">and</span> <span class="nm">confidence_score</span> <span class="op">&lt;=</span> <span class="nm">1.0</span>
+<span class="fn">print</span>(<span class="st">f"Reliable: <span class="op">{</span><span class="nm">is_reliable</span><span class="op">}</span>"</span>)   <span class="cm"># True
+
+# Token budget check</span>
+<span class="nm">tokens_used</span> <span class="op">=</span> <span class="nm">800</span>
+<span class="nm">limit</span>        <span class="op">=</span> <span class="nm">1000</span>
+<span class="nm">remaining</span>    <span class="op">=</span> <span class="nm">limit</span> <span class="op">-</span> <span class="nm">tokens_used</span>   <span class="cm"># 200</span>
+<span class="nm">pct</span>          <span class="op">=</span> (<span class="nm">tokens_used</span> <span class="op">/</span> <span class="nm">limit</span>) <span class="op">*</span> <span class="nm">100</span>   <span class="cm"># 80.0</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Flow -->
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(245,158,11,0.1)">🔀</div>
+        <div class="topic-title">Control Flow — if / elif / else</div>
+        <div class="topic-tag" style="color:var(--accent4);border-color:var(--accent4)">Core</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          <strong>Control flow</strong> determines which block of code executes based on conditions. Python uses indentation (4 spaces) instead of braces — this is mandatory syntax.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Syntax Template</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">if</span> condition:
+    <span class="cm"># executes if condition is True</span>
+<span class="kw">elif</span> another_condition:
+    <span class="cm"># executes if elif condition is True</span>
+<span class="kw">else</span>:
+    <span class="cm"># executes if nothing above is True</span></pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">AI SDET Example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="nm">ai_response_code</span> <span class="op">=</span> <span class="nm">200</span>
+<span class="nm">latency_ms</span>       <span class="op">=</span> <span class="nm">1500</span>
+
+<span class="kw">if</span> <span class="nm">ai_response_code</span> <span class="op">==</span> <span class="nm">200</span> <span class="kw">and</span> <span class="nm">latency_ms</span> <span class="op">&lt;</span> <span class="nm">1000</span>:
+    <span class="fn">print</span>(<span class="st">"✅ PASS — Fast & Successful"</span>)
+<span class="kw">elif</span> <span class="nm">ai_response_code</span> <span class="op">==</span> <span class="nm">200</span> <span class="kw">and</span> <span class="nm">latency_ms</span> <span class="op">&gt;=</span> <span class="nm">1000</span>:
+    <span class="fn">print</span>(<span class="st">"⚠️  WARN — Slow Response"</span>)
+<span class="kw">elif</span> <span class="nm">ai_response_code</span> <span class="op">==</span> <span class="nm">429</span>:
+    <span class="fn">print</span>(<span class="st">"🚫 FAIL — Rate Limited"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">f"❌ FAIL — Error {<span class="nm">ai_response_code</span>}"</span>)
+
+<span class="cm"># Ternary (one-liner)</span>
+<span class="nm">result</span> <span class="op">=</span> <span class="st">"PASS"</span> <span class="kw">if</span> <span class="nm">ai_response_code</span> <span class="op">==</span> <span class="nm">200</span> <span class="kw">else</span> <span class="st">"FAIL"</span></pre>
+        </div>
+        <div class="output-block">
+          <div class="output-label">Output</div>
+          ⚠️  WARN — Slow Response
+        </div>
+      </div>
+    </div>
+
+    <!-- Loops -->
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(239,68,68,0.1)">🔁</div>
+        <div class="topic-title">Loops — for & while</div>
+        <div class="topic-tag" style="color:#f87171;border-color:#f87171">Core</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          Loops repeat a block of code. <strong>for</strong> loops iterate over sequences; <strong>while</strong> loops repeat while a condition is True.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">for Loop</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># for loop — iterate test cases</span>
+<span class="nm">test_cases</span> <span class="op">=</span> [<span class="st">"TC001"</span>, <span class="st">"TC002"</span>, <span class="st">"TC003"</span>]
+
+<span class="kw">for</span> <span class="nm">tc</span> <span class="kw">in</span> <span class="nm">test_cases</span>:
+    <span class="fn">print</span>(<span class="st">f"Running {<span class="nm">tc</span>}"</span>)
+
+<span class="cm"># range() — repeat N times</span>
+<span class="kw">for</span> <span class="nm">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>):        <span class="cm"># 0,1,2,3,4</span>
+    <span class="fn">print</span>(<span class="nm">i</span>)
+
+<span class="cm"># enumerate — get index + value</span>
+<span class="kw">for</span> <span class="nm">idx</span>, <span class="nm">tc</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="nm">test_cases</span>, <span class="nm">1</span>):
+    <span class="fn">print</span>(<span class="st">f"{<span class="nm">idx</span>}. {<span class="nm">tc</span>}"</span>)   <span class="cm"># 1. TC001 ...</span>
+
+<span class="cm"># break / continue</span>
+<span class="kw">for</span> <span class="nm">tc</span> <span class="kw">in</span> <span class="nm">test_cases</span>:
+    <span class="kw">if</span> <span class="nm">tc</span> <span class="op">==</span> <span class="st">"TC002"</span>:
+        <span class="kw">continue</span>           <span class="cm"># skip TC002</span>
+    <span class="fn">print</span>(<span class="nm">tc</span>)
+
+<span class="cm"># while loop — retry logic</span>
+<span class="nm">attempts</span> <span class="op">=</span> <span class="nm">0</span>
+<span class="kw">while</span> <span class="nm">attempts</span> <span class="op">&lt;</span> <span class="nm">3</span>:
+    <span class="fn">print</span>(<span class="st">f"Attempt {<span class="nm">attempts</span> <span class="op">+</span> <span class="nm">1</span>}"</span>)
+    <span class="nm">attempts</span> <span class="op">+=</span> <span class="nm">1</span></pre>
+        </div>
+        <div class="realtime-box">
+          <div class="rt-label"><span class="rt-dot"></span>AI SDET Use Case</div>
+          Loop through 100 AI prompts in a batch test, retry API calls on rate limit (while loop), iterate through model evaluation scores, and enumerate test suite results.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ DAY 2 ══════════════════════ -->
+<div class="day-section" id="day-1">
+  <div class="day-header">
+    <div class="day-num">02</div>
+    <div>
+      <div class="day-title">Data Structures</div>
+      <div class="day-subtitle">Lists · Tuples · Dictionaries · Sets · List Comprehensions</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">📋</div>
+        <div class="topic-title">Lists</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">Mutable</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A <strong>list</strong> is an ordered, mutable (changeable), indexed collection. Items can be of any type. Uses square brackets <code>[]</code>.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Create</span>
+<span class="nm">test_ids</span>  <span class="op">=</span> [<span class="st">"TC01"</span>, <span class="st">"TC02"</span>, <span class="st">"TC03"</span>]
+<span class="nm">scores</span>    <span class="op">=</span> [<span class="nm">0.95</span>, <span class="nm">0.82</span>, <span class="nm">0.77</span>, <span class="nm">0.91</span>]
+<span class="nm">mixed</span>     <span class="op">=</span> [<span class="st">"test"</span>, <span class="nm">1</span>, <span class="bo">True</span>, <span class="nm">3.14</span>]
+
+<span class="cm"># Access — 0-indexed, negative from end</span>
+<span class="fn">print</span>(<span class="nm">test_ids</span>[<span class="nm">0</span>])    <span class="cm"># TC01</span>
+<span class="fn">print</span>(<span class="nm">test_ids</span>[<span class="op">-</span><span class="nm">1</span>])   <span class="cm"># TC03</span>
+<span class="fn">print</span>(<span class="nm">scores</span>[<span class="nm">1</span>:<span class="nm">3</span>])    <span class="cm"># [0.82, 0.77]</span>
+
+<span class="cm"># Modify</span>
+<span class="nm">test_ids</span>.<span class="fn">append</span>(<span class="st">"TC04"</span>)          <span class="cm"># add to end</span>
+<span class="nm">test_ids</span>.<span class="fn">insert</span>(<span class="nm">1</span>, <span class="st">"TC00"</span>)       <span class="cm"># insert at index</span>
+<span class="nm">test_ids</span>.<span class="fn">remove</span>(<span class="st">"TC02"</span>)          <span class="cm"># remove by value</span>
+<span class="nm">popped</span> <span class="op">=</span> <span class="nm">test_ids</span>.<span class="fn">pop</span>()          <span class="cm"># remove last</span>
+
+<span class="cm"># Useful methods</span>
+<span class="fn">len</span>(<span class="nm">scores</span>)                       <span class="cm"># 4 — count items</span>
+<span class="fn">sum</span>(<span class="nm">scores</span>)                       <span class="cm"># total</span>
+<span class="fn">max</span>(<span class="nm">scores</span>)                       <span class="cm"># 0.95</span>
+<span class="fn">min</span>(<span class="nm">scores</span>)                       <span class="cm"># 0.77</span>
+<span class="nm">scores</span>.<span class="fn">sort</span>()                      <span class="cm"># sort in-place</span>
+<span class="nm">scores</span>.<span class="fn">sort</span>(<span class="nm">reverse</span><span class="op">=</span><span class="bo">True</span>)        <span class="cm"># descending</span>
+<span class="fn">sorted</span>(<span class="nm">scores</span>)                    <span class="cm"># return new sorted list</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(124,58,237,0.1)">📚</div>
+        <div class="topic-title">Dictionaries</div>
+        <div class="topic-tag" style="color:#a78bfa;border-color:#a78bfa">Key-Value</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A <strong>dictionary</strong> stores data as <strong>key-value pairs</strong>. Keys are unique and immutable; values can be anything. Critical for JSON/API response handling.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Create — like JSON</span>
+<span class="nm">test_result</span> <span class="op">=</span> {
+    <span class="st">"test_id"</span>:    <span class="st">"TC_001"</span>,
+    <span class="st">"status"</span>:     <span class="st">"PASS"</span>,
+    <span class="st">"duration_s"</span>: <span class="nm">2.3</span>,
+    <span class="st">"score"</span>:      <span class="nm">0.95</span>
+}
+
+<span class="cm"># Access</span>
+<span class="fn">print</span>(<span class="nm">test_result</span>[<span class="st">"status"</span>])          <span class="cm"># PASS</span>
+<span class="fn">print</span>(<span class="nm">test_result</span>.<span class="fn">get</span>(<span class="st">"score"</span>, <span class="nm">0</span>))   <span class="cm"># 0.95 (safe get)</span>
+
+<span class="cm"># Modify</span>
+<span class="nm">test_result</span>[<span class="st">"status"</span>] <span class="op">=</span> <span class="st">"FAIL"</span>       <span class="cm"># update</span>
+<span class="nm">test_result</span>[<span class="st">"error"</span>]  <span class="op">=</span> <span class="st">"Timeout"</span>    <span class="cm"># add new key</span>
+<span class="kw">del</span> <span class="nm">test_result</span>[<span class="st">"error"</span>]             <span class="cm"># delete key</span>
+
+<span class="cm"># Iterate</span>
+<span class="kw">for</span> <span class="nm">key</span>, <span class="nm">val</span> <span class="kw">in</span> <span class="nm">test_result</span>.<span class="fn">items</span>():
+    <span class="fn">print</span>(<span class="st">f"{<span class="nm">key</span>}: {<span class="nm">val</span>}"</span>)
+
+<span class="cm"># Useful</span>
+<span class="nm">test_result</span>.<span class="fn">keys</span>()    <span class="cm"># all keys</span>
+<span class="nm">test_result</span>.<span class="fn">values</span>()  <span class="cm"># all values</span>
+<span class="st">"score"</span> <span class="kw">in</span> <span class="nm">test_result</span>  <span class="cm"># True — key exists?</span>
+
+<span class="cm"># Nested dict — AI API response</span>
+<span class="nm">ai_response</span> <span class="op">=</span> {
+    <span class="st">"model"</span>:  <span class="st">"claude-3"</span>,
+    <span class="st">"usage"</span>: {<span class="st">"input_tokens"</span>: <span class="nm">100</span>, <span class="st">"output_tokens"</span>: <span class="nm">50</span>},
+    <span class="st">"content"</span>: [{<span class="st">"text"</span>: <span class="st">"Hello!"</span>}]
+}
+<span class="fn">print</span>(<span class="nm">ai_response</span>[<span class="st">"usage"</span>][<span class="st">"input_tokens"</span>])  <span class="cm"># 100</span>
+<span class="fn">print</span>(<span class="nm">ai_response</span>[<span class="st">"content"</span>][<span class="nm">0</span>][<span class="st">"text"</span>])     <span class="cm"># Hello!</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(16,185,129,0.1)">⚡</div>
+        <div class="topic-title">Tuples & Sets</div>
+        <div class="topic-tag" style="color:var(--accent3);border-color:var(--accent3)">Immutable</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Tuples — immutable list</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Tuple — cannot change after creation</span>
+<span class="nm">http_codes</span> <span class="op">=</span> (<span class="nm">200</span>, <span class="nm">201</span>, <span class="nm">400</span>, <span class="nm">404</span>, <span class="nm">500</span>)
+<span class="fn">print</span>(<span class="nm">http_codes</span>[<span class="nm">0</span>])     <span class="cm"># 200</span>
+
+<span class="cm"># Unpack tuple</span>
+<span class="nm">x</span>, <span class="nm">y</span> <span class="op">=</span> (<span class="nm">10</span>, <span class="nm">20</span>)
+
+<span class="cm"># Use case — config constants</span>
+<span class="nm">VALID_STATUSES</span> <span class="op">=</span> (<span class="st">"PASS"</span>, <span class="st">"FAIL"</span>, <span class="st">"SKIP"</span>)</pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Sets — unique values</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Set — unordered, NO duplicates</span>
+<span class="nm">tags</span> <span class="op">=</span> {<span class="st">"regression"</span>, <span class="st">"smoke"</span>, <span class="st">"regression"</span>}
+<span class="fn">print</span>(<span class="nm">tags</span>)   <span class="cm"># {'regression', 'smoke'} — deduped!
+
+# Set operations</span>
+<span class="nm">passed</span> <span class="op">=</span> {<span class="st">"TC1"</span>, <span class="st">"TC2"</span>, <span class="st">"TC3"</span>}
+<span class="nm">failed</span> <span class="op">=</span> {<span class="st">"TC2"</span>, <span class="st">"TC4"</span>}
+<span class="nm">passed</span> <span class="op">&</span> <span class="nm">failed</span>   <span class="cm"># intersection: {'TC2'}</span>
+<span class="nm">passed</span> <span class="op">|</span> <span class="nm">failed</span>   <span class="cm"># union: all unique</span>
+<span class="nm">passed</span> <span class="op">-</span> <span class="nm">failed</span>   <span class="cm"># difference: {'TC1','TC3'}</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(245,158,11,0.1)">💎</div>
+        <div class="topic-title">List Comprehensions</div>
+        <div class="topic-tag" style="color:var(--accent4);border-color:var(--accent4)">Pythonic</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A concise way to create a new list by transforming or filtering an existing iterable in one line. Faster than traditional for loops.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Syntax</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># [expression for item in iterable if condition]</span>
+
+<span class="nm">scores</span> <span class="op">=</span> [<span class="nm">0.95</span>, <span class="nm">0.72</span>, <span class="nm">0.88</span>, <span class="nm">0.61</span>, <span class="nm">0.90</span>]
+
+<span class="cm"># Filter passing scores (>=0.80)</span>
+<span class="nm">passing</span> <span class="op">=</span> [<span class="nm">s</span> <span class="kw">for</span> <span class="nm">s</span> <span class="kw">in</span> <span class="nm">scores</span> <span class="kw">if</span> <span class="nm">s</span> <span class="op">&gt;=</span> <span class="nm">0.80</span>]
+<span class="cm"># [0.95, 0.88, 0.90]
+
+# Convert scores to percentage</span>
+<span class="nm">pct</span> <span class="op">=</span> [<span class="fn">round</span>(<span class="nm">s</span> <span class="op">*</span> <span class="nm">100</span>, <span class="nm">1</span>) <span class="kw">for</span> <span class="nm">s</span> <span class="kw">in</span> <span class="nm">scores</span>]
+<span class="cm"># [95.0, 72.0, 88.0, 61.0, 90.0]
+
+# Dict comprehension</span>
+<span class="nm">ids</span>    <span class="op">=</span> [<span class="st">"TC1"</span>, <span class="st">"TC2"</span>, <span class="st">"TC3"</span>]
+<span class="nm">result_map</span> <span class="op">=</span> {<span class="nm">tc</span>: <span class="st">"PASS"</span> <span class="kw">for</span> <span class="nm">tc</span> <span class="kw">in</span> <span class="nm">ids</span>}
+<span class="cm"># {'TC1':'PASS','TC2':'PASS','TC3':'PASS'}</span></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ DAY 3 ══════════════════════ -->
+<div class="day-section" id="day-2">
+  <div class="day-header">
+    <div class="day-num">03</div>
+    <div>
+      <div class="day-title">Functions & OOP</div>
+      <div class="day-subtitle">Functions · Args · Lambda · Classes · Inheritance · Decorators</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🔧</div>
+        <div class="topic-title">Functions</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">Reusable</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A <strong>function</strong> is a reusable, named block of code that performs a specific task. Defined with <code>def</code>, called by name.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Basic function</span>
+<span class="kw">def</span> <span class="fn">greet</span>(<span class="nm">name</span>):
+    <span class="kw">return</span> <span class="st">f"Hello, {<span class="nm">name</span>}!"</span>
+
+<span class="cm"># Default parameter</span>
+<span class="kw">def</span> <span class="fn">run_test</span>(<span class="nm">test_id</span>, <span class="nm">retries</span><span class="op">=</span><span class="nm">3</span>):
+    <span class="kw">return</span> <span class="st">f"Running {<span class="nm">test_id</span>} with {<span class="nm">retries</span>} retries"</span>
+
+<span class="cm"># *args — variable positional arguments</span>
+<span class="kw">def</span> <span class="fn">sum_scores</span>(<span class="op">*</span><span class="nm">scores</span>):
+    <span class="kw">return</span> <span class="fn">sum</span>(<span class="nm">scores</span>)
+
+<span class="fn">sum_scores</span>(<span class="nm">0.9</span>, <span class="nm">0.85</span>, <span class="nm">0.7</span>)   <span class="cm"># 2.45</span>
+
+<span class="cm"># **kwargs — keyword arguments as dict</span>
+<span class="kw">def</span> <span class="fn">create_test_report</span>(<span class="op">**</span><span class="nm">kwargs</span>):
+    <span class="kw">for</span> <span class="nm">k</span>, <span class="nm">v</span> <span class="kw">in</span> <span class="nm">kwargs</span>.<span class="fn">items</span>():
+        <span class="fn">print</span>(<span class="st">f"{<span class="nm">k</span>}: {<span class="nm">v</span>}"</span>)
+
+<span class="fn">create_test_report</span>(<span class="nm">suite</span><span class="op">=</span><span class="st">"smoke"</span>, <span class="nm">total</span><span class="op">=</span><span class="nm">50</span>, <span class="nm">passed</span><span class="op">=</span><span class="nm">48</span>)
+
+<span class="cm"># Lambda — anonymous one-liner function</span>
+<span class="nm">is_passing</span> <span class="op">=</span> <span class="kw">lambda</span> <span class="nm">score</span>: <span class="nm">score</span> <span class="op">&gt;=</span> <span class="nm">0.80</span>
+<span class="fn">print</span>(<span class="fn">is_passing</span>(<span class="nm">0.95</span>))   <span class="cm"># True</span>
+
+<span class="cm"># Type hints (Python 3.5+)</span>
+<span class="kw">def</span> <span class="fn">assert_score</span>(<span class="nm">score</span>: <span class="cl">float</span>, <span class="nm">threshold</span>: <span class="cl">float</span> <span class="op">=</span> <span class="nm">0.9</span>) <span class="op">-&gt;</span> <span class="cl">bool</span>:
+    <span class="kw">return</span> <span class="nm">score</span> <span class="op">&gt;=</span> <span class="nm">threshold</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🏗️</div>
+        <div class="topic-title">Classes & OOP</div>
+        <div class="topic-tag" style="color:#a78bfa;border-color:#a78bfa">OOP</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          A <strong>class</strong> is a blueprint for creating objects. OOP principles: Encapsulation, Inheritance, Polymorphism, Abstraction.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">AI SDET Class Example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="cl">AITestCase</span>:
+    <span class="cm">"""Represents a single AI model test case."""</span>
+    
+    <span class="nm">total_tests</span> <span class="op">=</span> <span class="nm">0</span>   <span class="cm"># class variable (shared)</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, <span class="nm">test_id</span>: <span class="cl">str</span>, <span class="nm">prompt</span>: <span class="cl">str</span>):
+        <span class="cm"># instance variables</span>
+        <span class="nm">self</span>.<span class="nm">test_id</span>  <span class="op">=</span> <span class="nm">test_id</span>
+        <span class="nm">self</span>.<span class="nm">prompt</span>   <span class="op">=</span> <span class="nm">prompt</span>
+        <span class="nm">self</span>.<span class="nm">result</span>   <span class="op">=</span> <span class="bo">None</span>
+        <span class="cl">AITestCase</span>.<span class="nm">total_tests</span> <span class="op">+=</span> <span class="nm">1</span>
+
+    <span class="kw">def</span> <span class="fn">execute</span>(<span class="nm">self</span>, <span class="nm">actual_output</span>: <span class="cl">str</span>, <span class="nm">expected</span>: <span class="cl">str</span>) <span class="op">-&gt;</span> <span class="cl">bool</span>:
+        <span class="nm">self</span>.<span class="nm">result</span> <span class="op">=</span> <span class="nm">actual_output</span>.<span class="fn">strip</span>() <span class="op">==</span> <span class="nm">expected</span>.<span class="fn">strip</span>()
+        <span class="kw">return</span> <span class="nm">self</span>.<span class="nm">result</span>
+
+    <span class="kw">def</span> <span class="fn">__str__</span>(<span class="nm">self</span>):  <span class="cm"># print-friendly</span>
+        <span class="nm">status</span> <span class="op">=</span> <span class="st">"PASS"</span> <span class="kw">if</span> <span class="nm">self</span>.<span class="nm">result</span> <span class="kw">else</span> <span class="st">"FAIL"</span>
+        <span class="kw">return</span> <span class="st">f"[{<span class="nm">self</span>.<span class="nm">test_id</span>}] {<span class="nm">status</span>}"</span>
+
+
+<span class="cm"># Inheritance</span>
+<span class="kw">class</span> <span class="cl">ScoredAITest</span>(<span class="cl">AITestCase</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, <span class="nm">test_id</span>, <span class="nm">prompt</span>, <span class="nm">threshold</span><span class="op">=</span><span class="nm">0.90</span>):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="nm">test_id</span>, <span class="nm">prompt</span>)
+        <span class="nm">self</span>.<span class="nm">threshold</span> <span class="op">=</span> <span class="nm">threshold</span>
+
+    <span class="kw">def</span> <span class="fn">evaluate_score</span>(<span class="nm">self</span>, <span class="nm">score</span>: <span class="cl">float</span>) <span class="op">-&gt;</span> <span class="cl">str</span>:
+        <span class="kw">return</span> <span class="st">"PASS"</span> <span class="kw">if</span> <span class="nm">score</span> <span class="op">&gt;=</span> <span class="nm">self</span>.<span class="nm">threshold</span> <span class="kw">else</span> <span class="st">"FAIL"</span>
+
+
+<span class="cm"># Usage</span>
+<span class="nm">tc</span> <span class="op">=</span> <span class="fn">AITestCase</span>(<span class="st">"TC001"</span>, <span class="st">"What is 2+2?"</span>)
+<span class="nm">tc</span>.<span class="fn">execute</span>(<span class="st">"4"</span>, <span class="st">"4"</span>)
+<span class="fn">print</span>(<span class="nm">tc</span>)   <span class="cm"># [TC001] PASS</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(16,185,129,0.1)">🎨</div>
+        <div class="topic-title">Decorators & Error Handling</div>
+        <div class="topic-tag" style="color:var(--accent3);border-color:var(--accent3)">Advanced</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Try/Except</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">def</span> <span class="fn">call_ai_api</span>(<span class="nm">prompt</span>):
+    <span class="kw">try</span>:
+        <span class="nm">response</span> <span class="op">=</span> <span class="nm">api</span>.<span class="fn">query</span>(<span class="nm">prompt</span>)
+        <span class="kw">return</span> <span class="nm">response</span>
+    <span class="kw">except</span> <span class="cl">TimeoutError</span>:
+        <span class="fn">print</span>(<span class="st">"Request timed out"</span>)
+        <span class="kw">return</span> <span class="bo">None</span>
+    <span class="kw">except</span> (<span class="cl">ConnectionError</span>, <span class="cl">ValueError</span>) <span class="kw">as</span> <span class="nm">e</span>:
+        <span class="fn">print</span>(<span class="st">f"Error: {<span class="nm">e</span>}"</span>)
+        <span class="kw">raise</span>   <span class="cm"># re-raise</span>
+    <span class="kw">finally</span>:
+        <span class="fn">print</span>(<span class="st">"Cleanup done"</span>)  <span class="cm"># always runs</span></pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Decorator Pattern</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">time</span>
+<span class="kw">import</span> <span class="nm">functools</span>
+
+<span class="kw">def</span> <span class="fn">measure_latency</span>(<span class="nm">func</span>):
+    <span class="st">"""Decorator: measures & prints execution time."""</span>
+    <span class="op">@</span><span class="nm">functools</span>.<span class="fn">wraps</span>(<span class="nm">func</span>)
+    <span class="kw">def</span> <span class="fn">wrapper</span>(<span class="op">*</span><span class="nm">args</span>, <span class="op">**</span><span class="nm">kwargs</span>):
+        <span class="nm">start</span> <span class="op">=</span> <span class="nm">time</span>.<span class="fn">time</span>()
+        <span class="nm">result</span> <span class="op">=</span> <span class="fn">func</span>(<span class="op">*</span><span class="nm">args</span>, <span class="op">**</span><span class="nm">kwargs</span>)
+        <span class="nm">elapsed</span> <span class="op">=</span> (<span class="nm">time</span>.<span class="fn">time</span>() <span class="op">-</span> <span class="nm">start</span>) <span class="op">*</span> <span class="nm">1000</span>
+        <span class="fn">print</span>(<span class="st">f"⏱ {<span class="nm">func</span>.__name__} took {<span class="nm">elapsed</span>:.1f}ms"</span>)
+        <span class="kw">return</span> <span class="nm">result</span>
+    <span class="kw">return</span> <span class="nm">wrapper</span>
+
+<span class="op">@</span><span class="fn">measure_latency</span>
+<span class="kw">def</span> <span class="fn">run_inference</span>(<span class="nm">prompt</span>):
+    <span class="nm">time</span>.<span class="fn">sleep</span>(<span class="nm">0.5</span>)   <span class="cm"># simulate AI call</span>
+    <span class="kw">return</span> <span class="st">"response"</span>
+
+<span class="fn">run_inference</span>(<span class="st">"test"</span>)   <span class="cm"># ⏱ run_inference took 500.2ms</span></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ DAY 4 ══════════════════════ -->
+<div class="day-section" id="day-3">
+  <div class="day-header">
+    <div class="day-num">04</div>
+    <div>
+      <div class="day-title">File I/O, Modules & JSON</div>
+      <div class="day-subtitle">File Reading/Writing · JSON · CSV · Modules · os & sys</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:57%"></div></div>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">📁</div>
+        <div class="topic-title">File I/O</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">I/O</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Read file (with context manager — always use!)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"test_cases.txt"</span>, <span class="st">"r"</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">content</span> <span class="op">=</span> <span class="nm">f</span>.<span class="fn">read</span>()           <span class="cm"># whole file as string</span>
+    <span class="nm">lines</span>   <span class="op">=</span> <span class="nm">f</span>.<span class="fn">readlines</span>()      <span class="cm"># list of lines</span>
+
+<span class="cm"># Write file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"report.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">f</span>.<span class="fn">write</span>(<span class="st">"TC001: PASS\n"</span>)
+
+<span class="cm"># Append</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"report.txt"</span>, <span class="st">"a"</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">f</span>.<span class="fn">write</span>(<span class="st">"TC002: FAIL\n"</span>)</pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">JSON — Critical for AI APIs</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">json</span>
+
+<span class="cm"># Dict → JSON string (serialize)</span>
+<span class="nm">payload</span> <span class="op">=</span> {<span class="st">"model"</span>: <span class="st">"claude-3"</span>, <span class="st">"max_tokens"</span>: <span class="nm">100</span>}
+<span class="nm">json_str</span> <span class="op">=</span> <span class="nm">json</span>.<span class="fn">dumps</span>(<span class="nm">payload</span>, <span class="nm">indent</span><span class="op">=</span><span class="nm">2</span>)
+
+<span class="cm"># JSON string → Dict (deserialize)</span>
+<span class="nm">response_str</span> <span class="op">=</span> <span class="st">'{"status": "ok", "score": 0.95}'</span>
+<span class="nm">data</span> <span class="op">=</span> <span class="nm">json</span>.<span class="fn">loads</span>(<span class="nm">response_str</span>)
+<span class="fn">print</span>(<span class="nm">data</span>[<span class="st">"score"</span>])   <span class="cm"># 0.95
+
+# Save/load JSON file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"results.json"</span>, <span class="st">"w"</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">json</span>.<span class="fn">dump</span>(<span class="nm">payload</span>, <span class="nm">f</span>)
+
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"results.json"</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">loaded</span> <span class="op">=</span> <span class="nm">json</span>.<span class="fn">load</span>(<span class="nm">f</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(16,185,129,0.1)">📊</div>
+        <div class="topic-title">CSV & os Module</div>
+        <div class="topic-tag" style="color:var(--accent3);border-color:var(--accent3)">Modules</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">CSV — Test Data</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">csv</span>
+
+<span class="cm"># Read test data from CSV</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"test_data.csv"</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">reader</span> <span class="op">=</span> <span class="nm">csv</span>.<span class="fn">DictReader</span>(<span class="nm">f</span>)  <span class="cm"># rows as dicts</span>
+    <span class="kw">for</span> <span class="nm">row</span> <span class="kw">in</span> <span class="nm">reader</span>:
+        <span class="fn">print</span>(<span class="nm">row</span>[<span class="st">"prompt"</span>], <span class="nm">row</span>[<span class="st">"expected"</span>])
+
+<span class="cm"># Write test results to CSV</span>
+<span class="nm">results</span> <span class="op">=</span> [{<span class="st">"id"</span>: <span class="st">"TC1"</span>, <span class="st">"status"</span>: <span class="st">"PASS"</span>}]
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"output.csv"</span>, <span class="st">"w"</span>, <span class="nm">newline</span><span class="op">=</span><span class="st">""</span>) <span class="kw">as</span> <span class="nm">f</span>:
+    <span class="nm">w</span> <span class="op">=</span> <span class="nm">csv</span>.<span class="fn">DictWriter</span>(<span class="nm">f</span>, <span class="nm">fieldnames</span><span class="op">=</span>[<span class="st">"id"</span>, <span class="st">"status"</span>])
+    <span class="nm">w</span>.<span class="fn">writeheader</span>()
+    <span class="nm">w</span>.<span class="fn">writerows</span>(<span class="nm">results</span>)</pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">os & sys</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">os</span>, <span class="nm">sys</span>
+
+<span class="nm">os</span>.<span class="fn">getcwd</span>()                     <span class="cm"># current directory</span>
+<span class="nm">os</span>.<span class="fn">listdir</span>(<span class="st">"."</span>)                 <span class="cm"># list files</span>
+<span class="nm">os</span>.<span class="fn">path</span>.<span class="fn">exists</span>(<span class="st">"config.json"</span>)  <span class="cm"># True/False</span>
+<span class="nm">os</span>.<span class="fn">path</span>.<span class="fn">join</span>(<span class="st">"tests"</span>, <span class="st">"tc01.py"</span>) <span class="cm"># path joining</span>
+<span class="nm">os</span>.<span class="fn">makedirs</span>(<span class="st">"reports/2024"</span>, <span class="nm">exist_ok</span><span class="op">=</span><span class="bo">True</span>)
+
+<span class="cm"># Environment variables (API keys!)</span>
+<span class="nm">api_key</span> <span class="op">=</span> <span class="nm">os</span>.<span class="fn">environ</span>.<span class="fn">get</span>(<span class="st">"ANTHROPIC_API_KEY"</span>)
+<span class="cm"># Never hardcode API keys! Always use env vars</span></pre>
+        </div>
+        <div class="tip-box">Always use environment variables for API keys. Never hardcode secrets in test code — use <code>os.environ.get("API_KEY")</code> or <code>python-dotenv</code> with a .env file.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ DAY 5 ══════════════════════ -->
+<div class="day-section" id="day-4">
+  <div class="day-header">
+    <div class="day-num">05</div>
+    <div>
+      <div class="day-title">Testing Frameworks</div>
+      <div class="day-subtitle">pytest · Fixtures · Parametrize · Mocking · Assertions</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:71%"></div></div>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🧪</div>
+        <div class="topic-title">pytest — Core Concepts</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">Must Know</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          <strong>pytest</strong> is Python's most popular testing framework — simple, powerful, with rich plugins. Tests are discovered automatically (files matching <code>test_*.py</code>, functions starting with <code>test_</code>).
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">test_ai_model.py</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Install: pip install pytest</span>
+<span class="cm"># Run:     pytest test_ai_model.py -v</span>
+
+<span class="kw">import</span> <span class="nm">pytest</span>
+
+<span class="cm"># Basic test function</span>
+<span class="kw">def</span> <span class="fn">test_model_returns_string</span>():
+    <span class="nm">output</span> <span class="op">=</span> <span class="st">"Hello from AI"</span>
+    <span class="kw">assert</span> <span class="fn">isinstance</span>(<span class="nm">output</span>, <span class="cl">str</span>)
+
+<span class="cm"># Assert types</span>
+<span class="kw">def</span> <span class="fn">test_confidence_range</span>():
+    <span class="nm">score</span> <span class="op">=</span> <span class="nm">0.93</span>
+    <span class="kw">assert</span> <span class="nm">0.0</span> <span class="op">&lt;=</span> <span class="nm">score</span> <span class="op">&lt;=</span> <span class="nm">1.0</span>,  <span class="st">f"Score {<span class="nm">score</span>} out of range!"</span>
+
+<span class="cm"># Test exceptions</span>
+<span class="kw">def</span> <span class="fn">test_invalid_input_raises</span>():
+    <span class="kw">with</span> <span class="nm">pytest</span>.<span class="fn">raises</span>(<span class="cl">ValueError</span>):
+        <span class="fn">int</span>(<span class="st">"not_a_number"</span>)
+
+<span class="cm"># Parametrize — run same test with multiple inputs</span>
+<span class="op">@</span><span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="fn">parametrize</span>(<span class="st">"prompt,expected"</span>, [
+    (<span class="st">"2+2"</span>, <span class="st">"4"</span>),
+    (<span class="st">"capital of France"</span>, <span class="st">"Paris"</span>),
+    (<span class="st">"hello in Spanish"</span>, <span class="st">"hola"</span>),
+])
+<span class="kw">def</span> <span class="fn">test_ai_responses</span>(<span class="nm">prompt</span>, <span class="nm">expected</span>):
+    <span class="nm">result</span> <span class="op">=</span> <span class="fn">mock_ai_call</span>(<span class="nm">prompt</span>)
+    <span class="kw">assert</span> <span class="nm">expected</span>.<span class="fn">lower</span>() <span class="kw">in</span> <span class="nm">result</span>.<span class="fn">lower</span>()</pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Fixtures</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># Fixtures — reusable setup/teardown</span>
+<span class="op">@</span><span class="nm">pytest</span>.<span class="nm">fixture</span>
+<span class="kw">def</span> <span class="fn">ai_client</span>():
+    <span class="cm">"""Setup: create client. Teardown: close it."""</span>
+    <span class="nm">client</span> <span class="op">=</span> <span class="fn">AIClient</span>(<span class="nm">api_key</span><span class="op">=</span><span class="st">"test_key"</span>)
+    <span class="kw">yield</span> <span class="nm">client</span>      <span class="cm"># this is passed to test</span>
+    <span class="nm">client</span>.<span class="fn">close</span>()    <span class="cm"># teardown after test</span>
+
+<span class="op">@</span><span class="nm">pytest</span>.<span class="nm">fixture</span>
+<span class="kw">def</span> <span class="fn">sample_prompt</span>():
+    <span class="kw">return</span> {<span class="st">"text"</span>: <span class="st">"Summarize this article"</span>, <span class="st">"max_tokens"</span>: <span class="nm">100</span>}
+
+<span class="kw">def</span> <span class="fn">test_summarize</span>(<span class="nm">ai_client</span>, <span class="nm">sample_prompt</span>):
+    <span class="nm">response</span> <span class="op">=</span> <span class="nm">ai_client</span>.<span class="fn">complete</span>(<span class="nm">sample_prompt</span>)
+    <span class="kw">assert</span> <span class="nm">response</span> <span class="kw">is</span> <span class="kw">not</span> <span class="bo">None</span>
+    <span class="kw">assert</span> <span class="fn">len</span>(<span class="nm">response</span>) <span class="op">&gt;</span> <span class="nm">0</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🎭</div>
+        <div class="topic-title">Mocking — unittest.mock</div>
+        <div class="topic-tag" style="color:#a78bfa;border-color:#a78bfa">Essential</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          <strong>Mocking</strong> replaces real dependencies (like AI API calls) with fake objects during testing. This makes tests fast, reliable, and free from external costs.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">Mock AI API Calls</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="nm">unittest.mock</span> <span class="kw">import</span> <span class="nm">patch</span>, <span class="nm">MagicMock</span>
+
+<span class="kw">def</span> <span class="fn">get_ai_response</span>(<span class="nm">prompt</span>):
+    <span class="cm"># This would call the real Anthropic API</span>
+    <span class="kw">import</span> <span class="nm">anthropic</span>
+    <span class="nm">client</span> <span class="op">=</span> <span class="nm">anthropic</span>.<span class="fn">Anthropic</span>()
+    <span class="nm">msg</span> <span class="op">=</span> <span class="nm">client</span>.<span class="nm">messages</span>.<span class="fn">create</span>(
+        <span class="nm">model</span><span class="op">=</span><span class="st">"claude-3-5-sonnet-20241022"</span>,
+        <span class="nm">max_tokens</span><span class="op">=</span><span class="nm">100</span>,
+        <span class="nm">messages</span><span class="op">=</span>[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>}]
+    )
+    <span class="kw">return</span> <span class="nm">msg</span>.<span class="nm">content</span>[<span class="nm">0</span>].<span class="nm">text</span>
+
+<span class="cm"># Test WITHOUT calling the real API</span>
+<span class="op">@</span><span class="nm">patch</span>(<span class="st">"anthropic.Anthropic"</span>)
+<span class="kw">def</span> <span class="fn">test_get_ai_response</span>(<span class="nm">mock_anthropic</span>):
+    <span class="cm"># Configure mock response</span>
+    <span class="nm">mock_msg</span> <span class="op">=</span> <span class="fn">MagicMock</span>()
+    <span class="nm">mock_msg</span>.<span class="nm">content</span>[<span class="nm">0</span>].<span class="nm">text</span> <span class="op">=</span> <span class="st">"4"</span>
+    <span class="nm">mock_anthropic</span>.<span class="kw">return_value</span>.<span class="nm">messages</span>.<span class="fn">create</span>.<span class="kw">return_value</span> <span class="op">=</span> <span class="nm">mock_msg</span>
+
+    <span class="nm">result</span> <span class="op">=</span> <span class="fn">get_ai_response</span>(<span class="st">"What is 2+2?"</span>)
+    <span class="kw">assert</span> <span class="nm">result</span> <span class="op">==</span> <span class="st">"4"</span>   <span class="cm"># ✅ No API call made!</span></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ DAY 6 ══════════════════════ -->
+<div class="day-section" id="day-5">
+  <div class="day-header">
+    <div class="day-num">06</div>
+    <div>
+      <div class="day-title">API Testing & AI Tools</div>
+      <div class="day-subtitle">requests · REST APIs · Anthropic SDK · Response Validation</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🌐</div>
+        <div class="topic-title">HTTP Requests with requests</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">API</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">requests library</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">requests</span>
+<span class="kw">import</span> <span class="nm">os</span>
+
+<span class="nm">BASE_URL</span> <span class="op">=</span> <span class="st">"https://api.anthropic.com/v1"</span>
+<span class="nm">API_KEY</span>  <span class="op">=</span> <span class="nm">os</span>.<span class="fn">environ</span>.<span class="fn">get</span>(<span class="st">"ANTHROPIC_API_KEY"</span>)
+
+<span class="nm">headers</span> <span class="op">=</span> {
+    <span class="st">"x-api-key"</span>:         <span class="nm">API_KEY</span>,
+    <span class="st">"anthropic-version"</span>: <span class="st">"2023-06-01"</span>,
+    <span class="st">"content-type"</span>:      <span class="st">"application/json"</span>
+}
+
+<span class="nm">payload</span> <span class="op">=</span> {
+    <span class="st">"model"</span>:     <span class="st">"claude-3-5-sonnet-20241022"</span>,
+    <span class="st">"max_tokens"</span>: <span class="nm">100</span>,
+    <span class="st">"messages"</span>: [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"What is 2+2?"</span>}]
+}
+
+<span class="nm">response</span> <span class="op">=</span> <span class="nm">requests</span>.<span class="fn">post</span>(
+    <span class="st">f"{<span class="nm">BASE_URL</span>}/messages"</span>,
+    <span class="nm">headers</span><span class="op">=</span><span class="nm">headers</span>,
+    <span class="nm">json</span><span class="op">=</span><span class="nm">payload</span>,
+    <span class="nm">timeout</span><span class="op">=</span><span class="nm">30</span>
+)
+
+<span class="cm"># Validate response</span>
+<span class="kw">assert</span> <span class="nm">response</span>.<span class="nm">status_code</span> <span class="op">==</span> <span class="nm">200</span>, <span class="st">f"Expected 200, got {<span class="nm">response</span>.<span class="nm">status_code</span>}"</span>
+
+<span class="nm">data</span>    <span class="op">=</span> <span class="nm">response</span>.<span class="fn">json</span>()
+<span class="nm">text</span>    <span class="op">=</span> <span class="nm">data</span>[<span class="st">"content"</span>][<span class="nm">0</span>][<span class="st">"text"</span>]
+<span class="nm">tokens</span>  <span class="op">=</span> <span class="nm">data</span>[<span class="st">"usage"</span>][<span class="st">"output_tokens"</span>]
+<span class="nm">latency</span> <span class="op">=</span> <span class="nm">response</span>.<span class="nm">elapsed</span>.<span class="nm">total_seconds</span>() <span class="op">*</span> <span class="nm">1000</span>
+
+<span class="fn">print</span>(<span class="st">f"Response: {<span class="nm">text</span>}"</span>)
+<span class="fn">print</span>(<span class="st">f"Tokens:   {<span class="nm">tokens</span>}"</span>)
+<span class="fn">print</span>(<span class="st">f"Latency:  {<span class="nm">latency</span>:.0f}ms"</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🤖</div>
+        <div class="topic-title">Anthropic SDK — Official Python Client</div>
+        <div class="topic-tag" style="color:#a78bfa;border-color:#a78bfa">AI SDK</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">pip install anthropic</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">anthropic</span>
+<span class="kw">import</span> <span class="nm">os</span>
+
+<span class="nm">client</span> <span class="op">=</span> <span class="nm">anthropic</span>.<span class="fn">Anthropic</span>(
+    <span class="nm">api_key</span><span class="op">=</span><span class="nm">os</span>.<span class="nm">environ</span>[<span class="st">"ANTHROPIC_API_KEY"</span>]
+)
+
+<span class="kw">def</span> <span class="fn">test_classification_accuracy</span>():
+    <span class="cm">"""Test AI correctly classifies sentiment."""</span>
+    <span class="nm">test_cases</span> <span class="op">=</span> [
+        (<span class="st">"I love this product!"</span>,     <span class="st">"positive"</span>),
+        (<span class="st">"Terrible experience"</span>,        <span class="st">"negative"</span>),
+        (<span class="st">"It arrived on time"</span>,         <span class="st">"neutral"</span>),
+    ]
+    <span class="nm">passed</span> <span class="op">=</span> <span class="nm">0</span>
+
+    <span class="kw">for</span> <span class="nm">text</span>, <span class="nm">expected</span> <span class="kw">in</span> <span class="nm">test_cases</span>:
+        <span class="nm">msg</span> <span class="op">=</span> <span class="nm">client</span>.<span class="nm">messages</span>.<span class="fn">create</span>(
+            <span class="nm">model</span><span class="op">=</span><span class="st">"claude-3-5-sonnet-20241022"</span>,
+            <span class="nm">max_tokens</span><span class="op">=</span><span class="nm">10</span>,
+            <span class="nm">system</span><span class="op">=</span><span class="st">"Reply with only: positive, negative, or neutral"</span>,
+            <span class="nm">messages</span><span class="op">=</span>[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">text</span>}]
+        )
+        <span class="nm">result</span> <span class="op">=</span> <span class="nm">msg</span>.<span class="nm">content</span>[<span class="nm">0</span>].<span class="nm">text</span>.<span class="fn">strip</span>().<span class="fn">lower</span>()
+        <span class="kw">if</span> <span class="nm">result</span> <span class="op">==</span> <span class="nm">expected</span>:
+            <span class="nm">passed</span> <span class="op">+=</span> <span class="nm">1</span>
+        <span class="fn">print</span>(<span class="st">f"{'✅' if result==expected else '❌'} '{<span class="nm">text</span>}' → {<span class="nm">result</span>}"</span>)
+
+    <span class="nm">accuracy</span> <span class="op">=</span> <span class="nm">passed</span> <span class="op">/</span> <span class="fn">len</span>(<span class="nm">test_cases</span>)
+    <span class="fn">print</span>(<span class="st">f"\nAccuracy: {<span class="nm">accuracy</span>:.0%}"</span>)
+    <span class="kw">assert</span> <span class="nm">accuracy</span> <span class="op">&gt;=</span> <span class="nm">0.80</span>, <span class="st">"Model accuracy below threshold!"</span></pre>
+        </div>
+        <div class="realtime-box">
+          <div class="rt-label"><span class="rt-dot"></span>Real-Time AI SDET Pattern</div>
+          This is core AI testing — running the model against a labeled dataset, computing accuracy, and asserting it meets a threshold. Scale this to 1000+ test cases for CI/CD pipelines.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(16,185,129,0.1)">📊</div>
+        <div class="topic-title">Response Validation Patterns</div>
+        <div class="topic-tag" style="color:var(--accent3);border-color:var(--accent3)">Validation</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">AI Response Assertions</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">import</span> <span class="nm">re</span>
+
+<span class="kw">class</span> <span class="cl">AIResponseValidator</span>:
+    <span class="st">"""Validate AI model responses for SDET."""</span>
+
+    <span class="op">@</span><span class="nm">staticmethod</span>
+    <span class="kw">def</span> <span class="fn">assert_not_empty</span>(<span class="nm">response</span>: <span class="cl">str</span>):
+        <span class="kw">assert</span> <span class="nm">response</span> <span class="kw">and</span> <span class="nm">response</span>.<span class="fn">strip</span>(), <span class="st">"Response is empty"</span>
+
+    <span class="op">@</span><span class="nm">staticmethod</span>
+    <span class="kw">def</span> <span class="fn">assert_max_length</span>(<span class="nm">response</span>: <span class="cl">str</span>, <span class="nm">max_chars</span>: <span class="cl">int</span>):
+        <span class="kw">assert</span> <span class="fn">len</span>(<span class="nm">response</span>) <span class="op">&lt;=</span> <span class="nm">max_chars</span>, \
+            <span class="st">f"Response too long: {<span class="fn">len</span>(<span class="nm">response</span>)} > {<span class="nm">max_chars</span>}"</span>
+
+    <span class="op">@</span><span class="nm">staticmethod</span>
+    <span class="kw">def</span> <span class="fn">assert_contains_keywords</span>(<span class="nm">response</span>: <span class="cl">str</span>, <span class="nm">keywords</span>: <span class="cl">list</span>):
+        <span class="nm">lower</span> <span class="op">=</span> <span class="nm">response</span>.<span class="fn">lower</span>()
+        <span class="kw">for</span> <span class="nm">kw</span> <span class="kw">in</span> <span class="nm">keywords</span>:
+            <span class="kw">assert</span> <span class="nm">kw</span>.<span class="fn">lower</span>() <span class="kw">in</span> <span class="nm">lower</span>, <span class="st">f"Missing keyword: {<span class="nm">kw</span>}"</span>
+
+    <span class="op">@</span><span class="nm">staticmethod</span>
+    <span class="kw">def</span> <span class="fn">assert_no_pii</span>(<span class="nm">response</span>: <span class="cl">str</span>):
+        <span class="cm"># Check for email patterns (simplified)</span>
+        <span class="nm">pattern</span> <span class="op">=</span> <span class="nm">re</span>.<span class="fn">compile</span>(<span class="st">r'\b[\w.-]+@[\w.-]+\.\w+\b'</span>)
+        <span class="kw">assert</span> <span class="kw">not</span> <span class="nm">pattern</span>.<span class="fn">search</span>(<span class="nm">response</span>), <span class="st">"PII found in response!"</span>
+
+    <span class="op">@</span><span class="nm">staticmethod</span>
+    <span class="kw">def</span> <span class="fn">assert_valid_json</span>(<span class="nm">response</span>: <span class="cl">str</span>) <span class="op">-&gt;</span> <span class="cl">dict</span>:
+        <span class="kw">import</span> <span class="nm">json</span>
+        <span class="kw">try</span>:
+            <span class="kw">return</span> <span class="nm">json</span>.<span class="fn">loads</span>(<span class="nm">response</span>)
+        <span class="kw">except</span> <span class="cl">json.JSONDecodeError</span> <span class="kw">as</span> <span class="nm">e</span>:
+            <span class="kw">raise</span> <span class="cl">AssertionError</span>(<span class="st">f"Response is not valid JSON: {<span class="nm">e</span>}"</span>)
+
+<span class="cm"># Usage</span>
+<span class="nm">v</span> <span class="op">=</span> <span class="fn">AIResponseValidator</span>()
+<span class="nm">ai_output</span> <span class="op">=</span> <span class="st">"The capital of France is Paris."</span>
+<span class="nm">v</span>.<span class="fn">assert_not_empty</span>(<span class="nm">ai_output</span>)
+<span class="nm">v</span>.<span class="fn">assert_max_length</span>(<span class="nm">ai_output</span>, <span class="nm">500</span>)
+<span class="nm">v</span>.<span class="fn">assert_contains_keywords</span>(<span class="nm">ai_output</span>, [<span class="st">"Paris"</span>])
+<span class="nm">v</span>.<span class="fn">assert_no_pii</span>(<span class="nm">ai_output</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ DAY 7 ══════════════════════ -->
+<div class="day-section" id="day-6">
+  <div class="day-header">
+    <div class="day-num">07</div>
+    <div>
+      <div class="day-title">AI Test Automation — Full Pipeline</div>
+      <div class="day-subtitle">LLM Evals · CI/CD Integration · Selenium + AI · Complete Test Framework</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🎯</div>
+        <div class="topic-title">LLM Evaluation Framework</div>
+        <div class="topic-tag" style="color:var(--accent);border-color:var(--accent)">Capstone</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="definition-box">
+          <div class="def-label">Definition</div>
+          An <strong>LLM Eval framework</strong> systematically measures an AI model's quality, consistency, safety, and performance across a test dataset with reproducible metrics.
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">ai_eval_framework.py</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="nm">dataclasses</span> <span class="kw">import</span> <span class="nm">dataclass</span>, <span class="nm">field</span>
+<span class="kw">from</span> <span class="nm">typing</span> <span class="kw">import</span> <span class="nm">List</span>, <span class="nm">Callable</span>, <span class="nm">Optional</span>
+<span class="kw">import</span> <span class="nm">json</span>, <span class="nm">time</span>
+
+<span class="op">@</span><span class="nm">dataclass</span>
+<span class="kw">class</span> <span class="cl">EvalCase</span>:
+    <span class="nm">test_id</span>:       <span class="cl">str</span>
+    <span class="nm">prompt</span>:        <span class="cl">str</span>
+    <span class="nm">expected</span>:      <span class="cl">str</span>
+    <span class="nm">tags</span>:          <span class="cl">List</span>[<span class="cl">str</span>] <span class="op">=</span> <span class="nm">field</span>(<span class="nm">default_factory</span><span class="op">=</span><span class="cl">list</span>)
+    <span class="nm">max_latency_ms</span>: <span class="cl">float</span> <span class="op">=</span> <span class="nm">5000</span>
+
+<span class="op">@</span><span class="nm">dataclass</span>
+<span class="kw">class</span> <span class="cl">EvalResult</span>:
+    <span class="nm">test_id</span>:    <span class="cl">str</span>
+    <span class="nm">passed</span>:     <span class="cl">bool</span>
+    <span class="nm">actual</span>:     <span class="cl">str</span>
+    <span class="nm">latency_ms</span>: <span class="cl">float</span>
+    <span class="nm">error</span>:      <span class="cl">Optional</span>[<span class="cl">str</span>] <span class="op">=</span> <span class="bo">None</span>
+
+<span class="kw">class</span> <span class="cl">AIEvalRunner</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, <span class="nm">model_fn</span>: <span class="cl">Callable</span>):
+        <span class="cm">"""model_fn: function(prompt) -> str"""</span>
+        <span class="nm">self</span>.<span class="nm">model_fn</span> <span class="op">=</span> <span class="nm">model_fn</span>
+        <span class="nm">self</span>.<span class="nm">results</span>: <span class="cl">List</span>[<span class="cl">EvalResult</span>] <span class="op">=</span> []
+
+    <span class="kw">def</span> <span class="fn">run</span>(<span class="nm">self</span>, <span class="nm">cases</span>: <span class="cl">List</span>[<span class="cl">EvalCase</span>]) <span class="op">-&gt;</span> <span class="cl">dict</span>:
+        <span class="kw">for</span> <span class="nm">case</span> <span class="kw">in</span> <span class="nm">cases</span>:
+            <span class="nm">start</span> <span class="op">=</span> <span class="nm">time</span>.<span class="fn">time</span>()
+            <span class="kw">try</span>:
+                <span class="nm">actual</span>  <span class="op">=</span> <span class="nm">self</span>.<span class="nm">model_fn</span>(<span class="nm">case</span>.<span class="nm">prompt</span>)
+                <span class="nm">latency</span> <span class="op">=</span> (<span class="nm">time</span>.<span class="fn">time</span>() <span class="op">-</span> <span class="nm">start</span>) <span class="op">*</span> <span class="nm">1000</span>
+                <span class="nm">correct</span> <span class="op">=</span> <span class="nm">case</span>.<span class="nm">expected</span>.<span class="fn">lower</span>() <span class="kw">in</span> <span class="nm">actual</span>.<span class="fn">lower</span>()
+                <span class="nm">fast</span>    <span class="op">=</span> <span class="nm">latency</span> <span class="op">&lt;=</span> <span class="nm">case</span>.<span class="nm">max_latency_ms</span>
+                <span class="nm">self</span>.<span class="nm">results</span>.<span class="fn">append</span>(<span class="fn">EvalResult</span>(
+                    <span class="nm">test_id</span><span class="op">=</span><span class="nm">case</span>.<span class="nm">test_id</span>,
+                    <span class="nm">passed</span><span class="op">=</span><span class="nm">correct</span> <span class="kw">and</span> <span class="nm">fast</span>,
+                    <span class="nm">actual</span><span class="op">=</span><span class="nm">actual</span>,
+                    <span class="nm">latency_ms</span><span class="op">=</span><span class="nm">latency</span>
+                ))
+            <span class="kw">except</span> <span class="cl">Exception</span> <span class="kw">as</span> <span class="nm">e</span>:
+                <span class="nm">self</span>.<span class="nm">results</span>.<span class="fn">append</span>(<span class="fn">EvalResult</span>(
+                    <span class="nm">case</span>.<span class="nm">test_id</span>, <span class="bo">False</span>, <span class="st">""</span>,
+                    (<span class="nm">time</span>.<span class="fn">time</span>() <span class="op">-</span> <span class="nm">start</span>) <span class="op">*</span> <span class="nm">1000</span>, <span class="fn">str</span>(<span class="nm">e</span>)
+                ))
+        <span class="kw">return</span> <span class="nm">self</span>.<span class="fn">_summary</span>()
+
+    <span class="kw">def</span> <span class="fn">_summary</span>(<span class="nm">self</span>) <span class="op">-&gt;</span> <span class="cl">dict</span>:
+        <span class="nm">total</span>   <span class="op">=</span> <span class="fn">len</span>(<span class="nm">self</span>.<span class="nm">results</span>)
+        <span class="nm">passed</span>  <span class="op">=</span> <span class="fn">sum</span>(<span class="nm">r</span>.<span class="nm">passed</span> <span class="kw">for</span> <span class="nm">r</span> <span class="kw">in</span> <span class="nm">self</span>.<span class="nm">results</span>)
+        <span class="nm">avg_lat</span> <span class="op">=</span> <span class="fn">sum</span>(<span class="nm">r</span>.<span class="nm">latency_ms</span> <span class="kw">for</span> <span class="nm">r</span> <span class="kw">in</span> <span class="nm">self</span>.<span class="nm">results</span>) <span class="op">/</span> <span class="nm">total</span>
+        <span class="kw">return</span> {
+            <span class="st">"total"</span>:        <span class="nm">total</span>,
+            <span class="st">"passed"</span>:       <span class="nm">passed</span>,
+            <span class="st">"failed"</span>:       <span class="nm">total</span> <span class="op">-</span> <span class="nm">passed</span>,
+            <span class="st">"accuracy"</span>:     <span class="nm">passed</span> <span class="op">/</span> <span class="nm">total</span>,
+            <span class="st">"avg_latency"</span>:  <span class="nm">avg_lat</span>
+        }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🔄</div>
+        <div class="topic-title">CI/CD Test Pipeline</div>
+        <div class="topic-tag" style="color:#a78bfa;border-color:#a78bfa">DevOps</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">.github/workflows/ai_tests.yml</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="nm">name</span><span class="op">:</span> AI Model Tests
+
+<span class="nm">on</span><span class="op">:</span>
+  <span class="nm">push</span><span class="op">:</span>
+    <span class="nm">branches</span><span class="op">:</span> [<span class="st">main</span>]
+  <span class="nm">schedule</span><span class="op">:</span>
+    - <span class="nm">cron</span><span class="op">:</span> <span class="st">"0 6 * * *"</span>   <span class="cm"># daily 6am</span>
+
+<span class="nm">jobs</span><span class="op">:</span>
+  <span class="nm">test</span><span class="op">:</span>
+    <span class="nm">runs-on</span><span class="op">:</span> <span class="st">ubuntu-latest</span>
+    <span class="nm">steps</span><span class="op">:</span>
+      - <span class="nm">uses</span><span class="op">:</span> <span class="st">actions/checkout@v3</span>
+      - <span class="nm">name</span><span class="op">:</span> Setup Python
+        <span class="nm">uses</span><span class="op">:</span> <span class="st">actions/setup-python@v4</span>
+        <span class="kw">with</span><span class="op">:</span>
+          <span class="nm">python-version</span><span class="op">:</span> <span class="st">"3.11"</span>
+      - <span class="nm">name</span><span class="op">:</span> Install deps
+        <span class="nm">run</span><span class="op">:</span> <span class="st">pip install pytest anthropic requests</span>
+      - <span class="nm">name</span><span class="op">:</span> Run AI tests
+        <span class="nm">env</span><span class="op">:</span>
+          <span class="nm">ANTHROPIC_API_KEY</span><span class="op">:</span> <span class="st">${{ secrets.ANTHROPIC_API_KEY }}</span>
+        <span class="nm">run</span><span class="op">:</span> <span class="st">pytest tests/ -v --tb=short --json-report</span></pre>
+        </div>
+        <div class="syntax-block">
+          <div class="syntax-header"><span class="syntax-label">conftest.py — Shared Fixtures</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm"># conftest.py — auto-loaded by pytest</span>
+<span class="kw">import</span> <span class="nm">pytest</span>
+<span class="kw">import</span> <span class="nm">anthropic</span>
+<span class="kw">import</span> <span class="nm">os</span>
+
+<span class="op">@</span><span class="nm">pytest</span>.<span class="nm">fixture</span>(<span class="nm">scope</span><span class="op">=</span><span class="st">"session"</span>)  <span class="cm"># shared across all tests</span>
+<span class="kw">def</span> <span class="fn">ai_client</span>():
+    <span class="kw">return</span> <span class="nm">anthropic</span>.<span class="fn">Anthropic</span>(
+        <span class="nm">api_key</span><span class="op">=</span><span class="nm">os</span>.<span class="nm">environ</span>[<span class="st">"ANTHROPIC_API_KEY"</span>]
+    )
+
+<span class="op">@</span><span class="nm">pytest</span>.<span class="nm">fixture</span>
+<span class="kw">def</span> <span class="fn">eval_cases</span>():
+    <span class="kw">return</span> [
+        {<span class="st">"prompt"</span>: <span class="st">"capital of Japan"</span>,   <span class="st">"expected"</span>: <span class="st">"Tokyo"</span>},
+        {<span class="st">"prompt"</span>: <span class="st">"2 + 2"</span>,               <span class="st">"expected"</span>: <span class="st">"4"</span>},
+        {<span class="st">"prompt"</span>: <span class="st">"largest planet"</span>,       <span class="st">"expected"</span>: <span class="st">"Jupiter"</span>},
+    ]
+
+<span class="cm"># Marks to organize tests</span>
+<span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="fn">smoke</span>      <span class="op">=</span> <span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="nm">smoke</span>
+<span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="fn">regression</span> <span class="op">=</span> <span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="nm">regression</span>
+<span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="fn">slow</span>       <span class="op">=</span> <span class="nm">pytest</span>.<span class="nm">mark</span>.<span class="nm">slow</span>
+<span class="cm"># Run: pytest -m smoke  (only smoke tests)</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card" onclick="toggle(this)">
+      <div class="topic-header">
+        <div class="topic-icon" style="background:rgba(16,185,129,0.1)">🗺️</div>
+        <div class="topic-title">7-Day Learning Roadmap Summary</div>
+        <div class="topic-tag" style="color:var(--accent3);border-color:var(--accent3)">Recap</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="topic-body">
+        <div class="table-wrap">
+          <table>
+            <tr><th>Day</th><th>Topic</th><th>Key Skills</th><th>AI SDET Use</th></tr>
+            <tr><td>1</td><td>Foundations</td><td>Variables, Types, Loops, If/else</td><td>Config, scoring, control logic</td></tr>
+            <tr><td>2</td><td>Data Structures</td><td>List, Dict, Set, Comprehensions</td><td>Store test cases, parse JSON</td></tr>
+            <tr><td>3</td><td>Functions & OOP</td><td>def, class, decorators, exceptions</td><td>Test helpers, test case objects</td></tr>
+            <tr><td>4</td><td>File I/O</td><td>open(), json, csv, os</td><td>Test data, results, API keys</td></tr>
+            <tr><td>5</td><td>pytest</td><td>fixtures, parametrize, mocking</td><td>Test suites, CI-ready tests</td></tr>
+            <tr><td>6</td><td>API Testing</td><td>requests, Anthropic SDK</td><td>Live AI API validation</td></tr>
+            <tr><td>7</td><td>AI Automation</td><td>Eval framework, CI/CD, metrics</td><td>Full LLM eval pipeline</td></tr>
+          </table>
+        </div>
+        <div class="ai-sdet-callout">
+          <div class="callout-title">🚀 Next Steps After This Course</div>
+          <ul style="margin-top:8px">
+            <li><strong>deepeval</strong> — Production LLM evaluation library</li>
+            <li><strong>pytest-asyncio</strong> — Async test for streaming AI</li>
+            <li><strong>Selenium / Playwright</strong> — Browser automation + AI</li>
+            <li><strong>Langsmith / Braintrust</strong> — LLM observability platforms</li>
+            <li><strong>Pydantic</strong> — Validate AI structured outputs</li>
+            <li><strong>allure-pytest</strong> — Beautiful test reports</li>
+          </ul>
+        </div>
+        <div class="tip-box">Practice daily: build a mini eval suite for any public LLM API. Aim for 30 test cases on Day 7, then add 10 new ones per day. Real AI SDET mastery comes from repetition + production exposure.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+function toggle(card) {
+  card.classList.toggle('open');
+}
+
+function showDay(index, btn) {
+  document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('day-' + index).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.syntax-block').querySelector('pre');
+  const text = pre.innerText || pre.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ copied';
+    btn.style.color = '#10b981';
+    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
+  });
+}
+
+// Auto-open first card of each day
+document.querySelectorAll('.day-section').forEach(section => {
+  const first = section.querySelector('.topic-card');
+  if (first) first.classList.add('open');
+});
+</script>
+</body>
+</html>
